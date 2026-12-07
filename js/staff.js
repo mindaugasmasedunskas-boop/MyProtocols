@@ -285,7 +285,8 @@ function resetPasswordPanel(person, status) {
             return;
         }
         staffResetting = null;
-        renderStaff(`Slaptažodis pakeistas: ${personName(person)}. Perduokite naują laikiną slaptažodį darbuotojui.`);
+        renderStaff(`Slaptažodis pakeistas: ${personName(person)}. Atspausdinkite lapelį arba nukopijuokite duomenis.`);
+        showLoginSlip({ fullName: personName(person), username: personLogin(person), password });
     });
     panel.append(field, save);
     return panel;
@@ -381,7 +382,8 @@ async function createStaff(readDepartments, message) {
     }
     staffCreating = false;
     await loadStaff();
-    renderStaff(`Paskyra sukurta. Perduokite darbuotojui prisijungimo vardą „${username}“ ir laikiną slaptažodį.`);
+    renderStaff(`Paskyra sukurta: ${fullName}. Atspausdinkite lapelį arba nukopijuokite duomenis.`);
+    showLoginSlip({ fullName, username, password });
 }
 
 function listsEditor() {
