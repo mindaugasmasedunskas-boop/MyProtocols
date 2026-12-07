@@ -20,6 +20,11 @@ ar tikros duomenų bazės saugumo įrodymas.
   kūrimas, privalomas slaptažodžio pakeitimas, automatinis skyrius.
 - [x] „Mano paskyra“ (šaka `codex/staff-form-fix`): paspaudus savo vardą
   darbuotojas mato savo duomenis ir keičia slaptažodį. Naudotojas patvirtino.
+- [ ] Prisijungimo lapelis (šaka `codex/login-slip`, `js/login-slip.js`): sukūrus
+  paskyrą ar atstačius slaptažodį – lapelis spausdinimui su QR kodu (tik
+  programos adresas; qrcodejs 1.0.0 iš cdnjs su SRI) ir atskiras vardo bei
+  slaptažodžio kopijavimas žinutėms. Slaptažodis niekur nesaugomas.
+  Patikra: 95 izoliuoti testai.
 - [ ] Susipažinimo ataskaita (šaka `codex/ack-report`, `js/ack-report.js`,
   `supabase/sql/ack-reports.sql`): suvestinė pagal dokumentus, filtrai pagal
   skyrių ir pareigas, spausdinimas. Admin mato visus; asmuo su

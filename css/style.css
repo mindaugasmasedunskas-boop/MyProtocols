@@ -980,3 +980,20 @@ button.user-info {
     body { background: #fff; }
     .report-doc { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
 }
+
+/* Login slip */
+.login-slip { border: 2px dashed #9aa5ab; border-radius: 10px; padding: 16px 20px; background: #fff; max-width: 680px; }
+.login-slip h3 { margin: 0 0 10px; }
+.login-slip-grid { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; }
+.login-slip-row { display: flex; gap: 10px; margin: 4px 0; }
+.login-slip-label { min-width: 170px; color: #555; }
+.login-slip-row strong { font-family: Consolas, "Courier New", monospace; font-size: 17px; word-break: break-all; }
+.login-slip-steps { margin: 10px 0 0; padding-left: 20px; font-size: 15px; }
+.login-slip-qr { flex: none; }
+.login-slip-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.login-slip-tip { margin-top: 8px; font-size: 14px; }
+@media print {
+    body.print-slip * { visibility: hidden !important; }
+    body.print-slip .login-slip, body.print-slip .login-slip * { visibility: visible !important; }
+    body.print-slip .login-slip { position: absolute; left: 0; top: 0; }
+}

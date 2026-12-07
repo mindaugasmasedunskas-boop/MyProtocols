@@ -158,7 +158,7 @@ function harness(options = {}) {
         supabaseClient: options.client === null ? null : client,
         supabaseInitializationError: 'Nepavyko įkelti prisijungimo bibliotekos.'
     });
-    for (const file of ['utils', 'departments', 'auth', 'protocols', 'contacts', 'home', 'calendar', 'calculators', 'triage', 'documents', 'ack-report', 'vacations', 'staff', 'admin', 'admin-protocols', 'suggestions']) {
+    for (const file of ['utils', 'departments', 'auth', 'protocols', 'contacts', 'home', 'calendar', 'calculators', 'triage', 'documents', 'ack-report', 'vacations', 'login-slip', 'staff', 'admin', 'admin-protocols', 'suggestions']) {
         vm.runInContext(fs.readFileSync(path.join(sourceRoot, 'js', file + '.js'), 'utf8'), context, { filename: file + '.js' });
     }
     // Most tests exercise the protocol list; home-screen tests set this back.
@@ -1212,6 +1212,30 @@ test('admin grants the report right in Personalas', async () => {
     assert.equal(JSON.stringify(h.calls.updates.at(-1).update), JSON.stringify({ can_view_reports: true }));
 });
 
+test('new account shows a login slip; password is copied separately and closing removes it', async () => {
+    const h = harness({ session, profile: adminProfile, profiles: async () => ({ data: structuredClone(sampleProfiles), error: null }) });
+    await h.run('startApp()');
+    await h.settle();
+    await h.run('showStaff()');
+    h.run('staffCreating = true; renderStaff()');
+    h.document.getElementById('newStaffName').value = 'Ona Onaitė';
+    h.document.getElementById('newStaffLogin').value = 'onaona';
+    h.document.getElementById('newStaffPassword').value = 'laikinas1';
+    await h.run('createStaff(() => [], document.getElementById("newStaffMessage") || { textContent: "" })');
+    assert.equal(h.document.getElementById('loginSlipUser').textContent, 'onaona');
+    assert.equal(h.document.getElementById('loginSlipPassword').textContent, 'laikinas1');
+    const box = h.document.getElementById('loginSlipBox');
+    const button = text => box.all().find(el => el.textContent === text);
+    await button('Kopijuoti adresą ir vardą').dispatch('click');
+    assert.match(h.calls.copied[0], /onaona/);
+    assert.doesNotMatch(h.calls.copied[0], /laikinas1/);
+    await button('Kopijuoti slaptažodį').dispatch('click');
+    assert.equal(h.calls.copied[1], 'laikinas1');
+    assert.match(h.document.getElementById('loginSlipMessage').textContent, /nukopijuotas/);
+    h.run('renderStaff()');
+    assert.equal(h.document.getElementById('loginSlipBox'), null);
+});
+
 test('failed document row insert removes the uploaded file', async () => {
     const h = harness({ session, profile: adminProfile, insert: async () => ({ data: [], error: null }) });
     await h.run('startApp()');
@@ -1514,7 +1538,8 @@ test('admin creates a staff account through the admin-users function', async () 
     const call = h.calls.invokes[0];
     assert.equal(call.name, 'admin-users');
     assert.equal(JSON.stringify(call.body), JSON.stringify({ action: 'create', full_name: 'Mindaugas Masedunskas', username: 'minmas', password: 'Laikinas123', staff_group: 'Gydytojai', departments: ['Terapinis'] }));
-    assert.match(h.document.getElementById('staffDone').textContent, /minmas/);
+    assert.match(h.document.getElementById('staffDone').textContent, /Paskyra sukurta/);
+    assert.equal(h.document.getElementById('loginSlipUser').textContent, 'minmas');
 });
 
 test('admin resets a password and assigns several departments', async () => {

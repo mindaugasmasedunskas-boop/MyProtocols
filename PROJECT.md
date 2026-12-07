@@ -40,6 +40,7 @@ Naudotojui matomas produkto pavadinimas yra MyProtocols: `index.html`
 | `js/ack-report.js` | Susipažinimo ataskaita: admin – visi skyriai, atsakingas asmuo – tik savo (RLS), spausdinimas. |
 | `js/vacations.js` | Atostogų planavimas (tik prisijungus): mėnesio sąrašas, prašymas, ribų įspėjimas, admin tvirtinimas ir ribos. |
 | `supabase/sql/vacations.sql` | Lentelė `vacations`, užpildymo trigeris ir RLS. Paleidžiama per Supabase SQL Editor. |
+| `js/login-slip.js` | Prisijungimo lapelis: spausdinimas su QR kodu (programos adresas), atskiras vardo ir slaptažodžio kopijavimas. |
 | `js/staff.js` | Administratoriaus skyrelis „Personalas“: paskyrų kūrimas, pareigos, skyriai, slaptažodžio atstatymas, sąrašai. |
 | `supabase/functions/admin-users/index.ts` | Edge Function: paskyrų kūrimas ir slaptažodžių atstatymas (tik admin). Įdiegiama per Supabase Dashboard. |
 | `js/departments.js` | Skyrių filtras: sąrašas, pasirinkimas viršuje, įsiminimas (`user_preferences` arba naršyklė). |
